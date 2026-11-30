@@ -6,7 +6,7 @@
 видеоскрипт: /luaScr/user/video/limeHD.lua<br>
 расширение дополнения httptimeshift: /luaScr/user/httptimeshift/extensions/limehd-timeshift_ext.lua
 
-Для работы источника LimeHD необходимо наличие скриптов <b>LuaSocket</b> в сборке Симпла:<br>
+Для работы источника <b>LimeHD</b> необходимо наличие скриптов <b>LuaSocket</b> в сборке Симпла:<br>
 <i>/luaScr/lib/socket.lua<br>
 /luaScr/lib/share5.1_x32/socket/core.dll<br>
 /luaScr/lib/share5.1_x64/socket/core.dll</i><br>
