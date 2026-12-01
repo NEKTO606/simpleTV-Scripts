@@ -1,4 +1,4 @@
--- скрапер TVS для загрузки плейлиста "НТВ+" https://ntvplus.tv (10/7/26)
+-- скрапер TVS для загрузки плейлиста "НТВ+" https://ntvplus.tv (1/12/26)
 -- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/Nexterr-origin/simpleTV-Scripts
 -- ## необходим ##
 -- скрапер TVS: ntvplus_pls.lua
@@ -26,7 +26,7 @@
 	else
 		local code = decode64("bG9jYWwgaGVhZGVycyA9IG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG1fc2ltcGxlVFYuQ29tbW9uLkdldENNb2R1bGVFeHRlbnNpb24oKSwgTWQ1KSAuLiAnOiAnIC4uIG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG9zLmRhdGUoJyElWXwlbXwlZCcsIG9zLnRpbWUoKSksIE1kNSkgcmV0dXJuIGhlYWRlcnM")
 		local headers = loadstring(code)()
-		local rc, answer = m_simpleTV.Http.Request(session, {url = decode64('aHR0cDovL285Njg4OW5vLmJlZ2V0LnRlY2gvbnR2LnBocA'), headers = headers})
+		local rc, answer = m_simpleTV.Http.Request(session, {url = decode64('aHR0cDovL2VwZzcucnUvbnR2LnBocA'), headers = headers})
 			if rc ~= 200 or not answer then return end
 		if answer == 'error' then
 			local t = {text = 'Нет рабочего токена', showTime = 1000 * 3, color = ARGB(255,255, 0, 0), id = 'channelName'}
