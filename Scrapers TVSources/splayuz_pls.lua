@@ -138,7 +138,7 @@ local filter = {
 				if v[1] and v[2] then
 					t[#t + 1] = {}
 					t[#t].name = unescape3(v[2])
-					t[#t].address = decode64('aHR0cHM6Ly92b2Quc3BsYXkudXovbGl2ZV9zcGxheS9vcmlnaW5hbC8') .. v[1] .. '/tracks-v1a1/mono.m3u8'
+					t[#t].address = string.format(decode64('aHR0cHM6Ly92b2Quc3BsYXkudXovbGl2ZV9zcGxheS9vcmlnaW5hbC8lcy9pbmRleC5tM3U4'), v[1])
 					if string.len(v[3]) >= 1 then
 						t[#t].logo = decode64('aHR0cHM6Ly9jZG4uc3BsYXkudXovbWVkaWEvdHZfY2hhbm5lbHMv') .. v[3] .. '.png'
 					else
