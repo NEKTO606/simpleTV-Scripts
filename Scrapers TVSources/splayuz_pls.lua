@@ -1,4 +1,4 @@
--- скрапер TVS для загрузки плейлиста "Splay UZ" https://splay.uz (12/1/26)
+-- скрапер TVS для загрузки плейлиста "Splay UZ" https://splay.uz (1/12/26)
 -- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/Nexterr-origin/simpleTV-Scripts
 -- ## необходим ##
 -- видеоскрипт: splayuz.lua
@@ -38,8 +38,8 @@ local filter = {
 				{'TV3', 'ТВ3', '53'},
 				{'Telekafe', 'Телекафе', '49'},
 				{'TV1000', 'TV1000', '120'},
-				{'TNT', 'ТНТ', ''},
-				{'STS', 'СТС', ''},
+				--{'TNT', 'ТНТ', ''},
+				--{'STS', 'СТС', ''},
 				{'RossiyaK', 'Россия К', '44'},
 				{'Rossiya24', 'Россия24', '43'},
 				{'Rossiya1', 'Россия', '2'},
@@ -79,11 +79,11 @@ local filter = {
 				{'Setanta2HD', 'Setanta 2 HD', ''},
 				{'CinemaHD', 'Cinema HD', '113'},
 				{'Fashion_TV', 'Fashion TV', '18'},
-				{'HDL_HD', 'HDL', '71'},
+				--{'HDL_HD', 'HDL', '71'},
 				{'Deutsche_Welle', 'Deutsche Welle', '75'},
 				{'Dom_Kino', 'Дом кино', '76'},
 				{'KuxnyaTV', 'Кухня ТВ', '84'},
-				{'Trace_Sport_Stars', 'Trace Sport Stars', '105'},
+				--{'Trace_Sport_Stars', 'Trace Sport Stars', '105'},
 				{'Mama', 'Мама', '108'},
 				{'History', 'История', '110'},
 				{'JivayaPlaneta', 'Живая планета', '111'},
@@ -110,7 +110,7 @@ local filter = {
 				{'Zor_TVHD', 'ZOR TV HD', '60'},
 				{'Milly_TVHD', 'Milly TV HD', '26'},
 				{'Mening_YurtimHD', 'Mening Yurtim HD', '30'},
-				{'DasturxonTV', 'Dasturxon TV', '12'},
+				--{'DasturxonTV', 'Dasturxon TV', '12'},
 				{'Myday', 'Myday TV', '162'},
 				{'LuxTV', 'Lux.TV 4K', '90'},
 				{'Renessans_TV', 'Renessans TV', '116'},
@@ -120,12 +120,18 @@ local filter = {
 				{'TRT_Avaz', 'TRT Avaz', '170'},
 				{'ITV_Music', 'ITV Music', '194'},
 				{'AlJazeera', 'Al Jazeera', '198'},
-				{'BizTV', 'Biz TV', '214'},
-				{'BizMusic', 'Biz Music', '215'},
-				{'ShifoTV', 'Shifo TV', '216'},
+				--{'BizTV', 'Biz TV', '214'},
+				--{'BizMusic', 'Biz Music', '215'},
+				--{'ShifoTV', 'Shifo TV', '216'},
 				{'Makon_TV', 'Makon TV', '219'},
 				{'QiziqTV', 'Qiziq TV', '220'},
 				{'SevimliTV_HD', 'Sevimli TV', '1_y9PpmPm'},
+				{'TV1000rus', 'TV1000 Русское кино', '166_Kq6rHlq'},
+				{'Indiyskoe_Kino', 'Индийское кино', ''},
+				{'Dikiy', 'Дикий', ''},
+				{'Perviy_Kanal', 'Первый канал', ''},
+				{'Tehno_24', 'Т24', ''},
+				{'MMA-TV.comHD', 'MMA-TV', ''},
 				}
 		local t = {}
 			for i, v in pairs(channels) do
