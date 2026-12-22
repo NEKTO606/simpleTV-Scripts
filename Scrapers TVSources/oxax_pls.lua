@@ -1,12 +1,9 @@
--- скрапер TVS для загрузки плейлиста "ОХ-АХ" http://oxax.tv (9/7/19)
--- Copyright © 2017-2021 Nexterr | https://github.com/Nexterr-origin/simpleTV-Scripts
+-- скрапер TVS для загрузки плейлиста "ОХ-АХ" https://ox.oxax.tv/ (22/12/26)
+-- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts
 -- ## необходим ##
 -- видоскрипт: oxax.lua
 -- ## Переименовать каналы ##
-local filter = {
-	{'Setanta Sports Plus', 'Setanta Sports+'},
-	}
--- ##
+local filter = {}
 	local my_src_name = 'ОХ-АХ'
 	module('oxax_pls', package.seeall)
 	local function ProcessFilterTableLocal(t)
@@ -21,15 +18,15 @@ local filter = {
 	 return t
 	end
 	function GetSettings()
-		local scrap_settings = {name = my_src_name, sortname = '', scraper = '', m3u = 'out_' .. my_src_name .. '.m3u', logo = '..\\Channel\\logo\\Icons\\oxax.png', TypeSource = 1, TypeCoding = 1, DeleteM3U = 1, RefreshButton = 1, AutoBuild = 0, AutoBuildDay = {0, 0, 0, 0, 0, 0, 0}, LastStart = 0, TVS = {add = 1, FilterCH = 1, FilterGR = 1, GetGroup = 1, LogoTVG = 1}, STV = {add = 0, ExtFilter = 1, FilterCH = 1, FilterGR = 1, GetGroup = 1, HDGroup = 1, AutoSearch = 1, AutoNumber = 1, NumberM3U = 0, GetSettings = 0, NotDeleteCH = 0, TypeSkip = 1, TypeFind = 1, TypeMedia = 0}}
+		local scrap_settings = {name = my_src_name, sortname = '', scraper = '', m3u = 'out_oxax.m3u', logo = '..\\Channel\\logo\\Icons\\oxax.png', TypeSource = 1, TypeCoding = 1, DeleteM3U = 1, RefreshButton = 1, AutoBuild = 0, AutoBuildDay = {0, 0, 0, 0, 0, 0, 0}, LastStart = 0, TVS = {add = 1, FilterCH = 1, FilterGR = 1, GetGroup = 1, LogoTVG = 1}, STV = {add = 0, ExtFilter = 1, FilterCH = 1, FilterGR = 1, GetGroup = 1, HDGroup = 1, AutoSearch = 1, AutoNumber = 1, NumberM3U = 0, GetSettings = 0, NotDeleteCH = 0, TypeSkip = 1, TypeFind = 1, TypeMedia = 0}}
 	 return scrap_settings
 	end
 	function GetVersion() return 2, 'UTF-8' end
 	local function LoadFromSite()
-		local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML,like Gecko) Chrome/75.0.2785.143 Safari/537.36')
+		local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0')
 			if not session then return end
 		m_simpleTV.Http.SetTimeout(session, 8000)
-		local url = 'http://oxax.tv'
+		local url = 'https://ox.oxax.tv'
 		local rc, answer = m_simpleTV.Http.Request(session, {url = url .. '/vz_spi.php'})
 		m_simpleTV.Http.Close(session)
 			if rc ~= 200 then return end
