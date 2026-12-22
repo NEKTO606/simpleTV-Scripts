@@ -1,12 +1,12 @@
--- видеоскрипт для плейлиста "ОХ-АХ" http://oxax.tv (3/4/26)
--- Copyright © 2017-2026 Nexterr | https://github.com/Nexterr-origin/simpleTV-Scripts
+-- видеоскрипт для плейлиста "ОХ-АХ" https://ox.oxax.tv/ (22/12/26)
+-- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts
 -- ## необходим ##
 -- скрапер TVS: oxax_pls.lua
 -- модуль: /core/playerjs.lua
 -- ## открывает подобные ссылки ##
--- http://oxax.tv/oh-ah.html
+-- https://ox.oxax.tv/oh-ah.html
 		if m_simpleTV.Control.ChangeAddress ~= 'No' then return end
-		if not m_simpleTV.Control.CurrentAddress:match('^https?://oxax%.tv/') then return end
+		if not m_simpleTV.Control.CurrentAddress:match('^https?://ox%.oxax%.tv/') then return end
 	local inAdr = m_simpleTV.Control.CurrentAddress
 	require 'playerjs'
 	if m_simpleTV.Control.MainMode == 0 then
@@ -14,22 +14,16 @@
 	end
 	m_simpleTV.Control.ChangeAddress = 'Yes'
 	m_simpleTV.Control.CurrentAddress = 'error'
-	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0')
+	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0')
 		if not session then return end
 	m_simpleTV.Http.SetTimeout(session, 8000)
 	local rc, answer = m_simpleTV.Http.Request(session, {url = inAdr})
+	m_simpleTV.Http.Close(session)
 		if rc ~= 200 then return end
 	answer = answer:gsub('%s', '')
 	local host = inAdr:match('https?://[^/]+/')
 	local playerjs_url = answer:match('src="/([^"]+)"></script></head>')
 		if not playerjs_url then return end
-	-- local url = answer:match('%.get%(([^}]+)')
-		-- if not url then return end
-	-- url = url:gsub(':', '='):gsub('",{', '?'):gsub('"', '')
-	-- url = host .. url
-	-- rc, answer = m_simpleTV.Http.Request(session, {url = url, headers = 'Referer: ' .. inAdr})
-		-- if rc ~= 200 then return end
-	-- answer = answer:gsub('%s', '')
 	local retAdr = answer:match('Playerjs%("([^"]+)')
 		if not retAdr then return end
 	playerjs_url = host .. playerjs_url
