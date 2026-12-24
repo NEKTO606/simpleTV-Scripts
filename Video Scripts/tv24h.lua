@@ -1,4 +1,4 @@
--- видеоскрипт для плейлиста "24часаТВ" https://24h.tv (26/11/26)
+-- видеоскрипт для плейлиста "24часаТВ" https://24h.tv (24/12/26)
 -- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts
 -- ## необходим ##
 -- скрапер TVS: tv24h_pls.lua
@@ -22,8 +22,8 @@
 	m_simpleTV.Control.ChangeAddress = 'Yes'
 	m_simpleTV.Control.CurrentAddress = 'error'
 	
-	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0')
-	m_simpleTV.Http.SetTimeout(session, 8000)
+	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0')
+	m_simpleTV.Http.SetTimeout(session, 12000)
 	
 		-----
 		math.randomseed( os.time() )
@@ -143,64 +143,43 @@
 		local device_token = answer:match('access_token":"([^"]+)')
 			if rc ~= 200 or not device_token then return end
 		
-		m_simpleTV.Config.SetValue('24tv_token', device_token)
-		
 		return device_token
 	end
 	
+	local num = url:match('([^/]%d+)$')
+		if not num then return end
+	
 	local function CheckToken(token)
 		if token then
-			local rc, answer = m_simpleTV.Http.Request(session, {url = decode64('aHR0cHM6Ly8yNGh0di5wbGF0Zm9ybTI0LnR2L3YyL3VzZXJzL3NlbGYvY2hhbm5lbF9saXN0P2FjY2Vzc190b2tlbj0') .. token})
+			local rc, answer = m_simpleTV.Http.Request(session, {url = string.format(decode64('aHR0cHM6Ly8yNGh0di5wbGF0Zm9ybTI0LnR2L3YyL2NoYW5uZWxzLyVzL3N0cmVhbT9hY2Nlc3NfdG9rZW49JXM'), num, token)})
 			return rc
 		end
 	end
 	
-	local function GetExtToken()
-		local code = decode64("bG9jYWwgaGVhZGVycyA9IG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG1fc2ltcGxlVFYuQ29tbW9uLkdldENNb2R1bGVFeHRlbnNpb24oKSwgTWQ1KSAuLiAnOiAnIC4uIG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG9zLmRhdGUoJyElWXwlbXwlZCcsIG9zLnRpbWUoKSksIE1kNSkgcmV0dXJuIGhlYWRlcnM")
-		local headers = loadstring(code)()
-		local rc, answer = m_simpleTV.Http.Request(session, {url = decode64('aHR0cDovL2VwZzcucnUvMjR0di5waHA'), headers = headers})
-		if rc ~= -1 then
-			if rc ~= 200 or not answer then return end
-		end
-		return answer
-	end
-	
 	local function GetToken()
+		local token
 		local access_token = m_simpleTV.Config.GetValue('24tv_token')
-		if not access_token or #access_token > 40 then
-			local token = GetExtToken()
-			if CheckToken(token) ~= 200 then
-				if not access_token or CheckToken(access_token) ~= 200 then
-					access_token = GenToken()
-				end
-			else
-				access_token = token
-				m_simpleTV.Config.SetValue('24tv_token', access_token)
-			end
-		elseif access_token and #access_token == 40 and CheckToken(access_token) ~= 200 then
-			m_simpleTV.Config.Remove('24tv_token')
-			GetToken()
+		if not access_token or access_token == '' or CheckToken(access_token) ~= 200 then
+			token = GenToken()
+			m_simpleTV.Config.SetValue('24tv_token', token)
+		else
+			token = access_token
 		end
-	 return access_token
+	 return token
 	end
 	
 	local tok = GetToken()
 		if not tok then return end
-	
-	local num = url:match('(%d+)$')
-		if not num then return end
-		
+
 	local url = string.format(decode64('aHR0cHM6Ly8yNGh0di5wbGF0Zm9ybTI0LnR2L3YyL2NoYW5uZWxzLyVzL3N0cmVhbT9hY2Nlc3NfdG9rZW49JXM'), num, tok)
 	m_simpleTV.User.tv24h.url_archive = url
 	local rc, answer = m_simpleTV.Http.Request(session, {url = url})
 		if rc ~= 200 or not answer then return end
-		
 	local retAdr = answer:match('"stream_info":"([^"]+)')
 		if not retAdr then return end
 	retAdr = retAdr:gsub('^https://', 'http://'):gsub('data.json', 'index.m3u8')
 	rc, answer = m_simpleTV.Http.Request(session, {url = retAdr})
 		if rc ~= 200 then return end
-
 	local t = {}
 		for w in string.gmatch(answer, 'EXT%-X%-STREAM%-INF(.-)\n') do
 			local res = w:match('RESOLUTION=%d+x(%d+)')
