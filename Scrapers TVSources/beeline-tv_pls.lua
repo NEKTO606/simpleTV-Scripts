@@ -1,4 +1,4 @@
--- скрапер TVS для загрузки плейлиста "Beeline TV" https://beeline.tv (25/8/26)
+-- скрапер TVS для загрузки плейлиста "Beeline TV" https://beeline.tv (24/12/26)
 -- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts/
 -- ## необходим ##
 -- видеоскрипт: beeline-tv.lua
@@ -43,7 +43,7 @@ local filter = {
 	function GetVersion()
 	 return 2, 'UTF-8'
 	end
-	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:154.0) Gecko/20100101 Firefox/154.0')
+	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0')
 		if not session then return end
 	m_simpleTV.Http.SetTimeout(session, 12000)
 	local sum = {}
@@ -54,7 +54,7 @@ local filter = {
 		else
 			offset = 30 * x
 		end
-		local rc, answer = m_simpleTV.Http.Request(session, {url = string.format(decode64('aHR0cHM6Ly9hcGkuYmVlcG9wY29ybi5ydS92NS9jaGFubmVscy5qc29uP2NsaWVudF9pZD0zZTI4Njg1Yy1mY2UwLTQ5OTQtOWQzYS0xZGFkMjc3NmUxNmEmY2xpZW50X3ZlcnNpb249My45LjIuMTEyNiZsb2NhbGU9cnUtUlUmdGltZXpvbmU9MTA4MDAmcGFnZVtsaW1pdF09MzAmcGFnZVtvZmZzZXRdPSVzJmNhcmRfY29uZmlnX2NvbnRleHRbc2NyZWVuXT1kZWZhdWx0'), offset)})
+		local rc, answer = m_simpleTV.Http.Request(session, {url = string.format(decode64('aHR0cHM6Ly9hcGkuYmVlcG9wY29ybi5ydS92NS9jaGFubmVscy5qc29uP2NsaWVudF9pZD0zZTI4Njg1Yy1mY2UwLTQ5OTQtOWQzYS0xZGFkMjc3NmUxNmEmY2xpZW50X3ZlcnNpb249NC4xLjIuMTM4NSZsb2NhbGU9cnUtUlUmdGltZXpvbmU9MTA4MDAmcGFnZVtsaW1pdF09MzAmcGFnZVtvZmZzZXRdPSVzJmNhcmRfY29uZmlnX2NvbnRleHRbc2NyZWVuXT1kZWZhdWx0JnNvcnQ9cmVsZXZhbmNl'), offset)})
 			if rc ~= 200 or not answer then return end
 		answer = answer:gsub('\\', '\\\\')
 		answer = answer:gsub('\\"', '\\\\"')
