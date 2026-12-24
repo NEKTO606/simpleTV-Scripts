@@ -1,11 +1,10 @@
--- скрапер TVS для загрузки плейлиста "24часаТВ" https://24h.tv (26/11/26)
--- Copyright © 2017-2024 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts
+-- скрапер TVS для загрузки плейлиста "24часаТВ" https://24h.tv (24/12/26)
+-- Copyright © 2017-2026 Nexterr, NEKTO666 | https://github.com/NEKTO606/simpleTV-Scripts
 -- ## необходим ##
 -- видеоскрипт: tv24h.lua
--- расширение дополнения httptimeshift: tv24h-timeshift_ext.lua
 -- ## Переименовать каналы ##
 local filter = {
-	--{'Setanta Sports Plus', 'Setanta Sports+'},
+	{'Детско-юношеский телеканал «Карусель»', 'Карусель'},
 	--{'Евроспорт 2', 'Eurosport 2'},
 	}
 	local my_src_name = '24часаТВ'
@@ -29,8 +28,9 @@ local filter = {
 	 return 2, 'UTF-8'
 	end
 	
-	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0')
-	m_simpleTV.Http.SetTimeout(session, 8000)
+	local session = m_simpleTV.Http.New('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0')
+		if not session then return end
+	m_simpleTV.Http.SetTimeout(session, 12000)
 	
 	-----
 	math.randomseed( os.time() )
@@ -150,8 +150,6 @@ local filter = {
 		local device_token = answer:match('access_token":"([^"]+)')
 			if rc ~= 200 or not device_token then return end
 		
-		m_simpleTV.Config.SetValue('24tv_token', device_token)
-		
 		return device_token
 	end
 		
@@ -160,31 +158,16 @@ local filter = {
 		return rc
 	end
 	
-	local function GetExtToken()
-		local code = decode64("bG9jYWwgaGVhZGVycyA9IG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG1fc2ltcGxlVFYuQ29tbW9uLkdldENNb2R1bGVFeHRlbnNpb24oKSwgTWQ1KSAuLiAnOiAnIC4uIG1fc2ltcGxlVFYuQ29tbW9uLkNyeXB0b2dyYXBoaWNIYXNoKG9zLmRhdGUoJyElWXwlbXwlZCcsIG9zLnRpbWUoKSksIE1kNSkgcmV0dXJuIGhlYWRlcnM")
-		local headers = loadstring(code)()
-		local rc, answer = m_simpleTV.Http.Request(session, {url = decode64('aHR0cDovL2VwZzcucnUvMjR0di5waHA'), headers = headers})
-			if rc ~= 200 or not answer then return end
-		return answer
-	end
-	
 	local function GetToken()
+		local token
 		local access_token = m_simpleTV.Config.GetValue('24tv_token')
-		if not access_token or #access_token > 40 then
-			local token = GetExtToken()
-			if CheckToken(token) ~= 200 then
-				if not access_token or CheckToken(access_token) ~= 200 then
-					access_token = GenToken()
-				end
-			else
-				access_token = token
-				m_simpleTV.Config.SetValue('24tv_token', access_token)
-			end
-		elseif access_token and #access_token == 40 and CheckToken(access_token) ~= 200 then
-			m_simpleTV.Config.Remove('24tv_token')
-			GetToken()
+		if not access_token or access_token == '' or CheckToken(access_token) ~= 200 then
+			token = GenToken()
+			m_simpleTV.Config.SetValue('24tv_token', token)
+		else
+			token = access_token
 		end
-	 return access_token
+	 return token
 	end
 	
 	local tok = GetToken()
@@ -206,33 +189,16 @@ local filter = {
 	local function LoadFromSite()
 		local channels = GetJson('aHR0cHM6Ly8yNGh0di5wbGF0Zm9ybTI0LnR2L3YyL2NoYW5uZWxzL2NoYW5uZWxfbGlzdD9hY2Nlc3NfdG9rZW49')
 		local f = {}
-		if #tok == 40 then
-			local meta = GetJson('aHR0cHM6Ly8yNGh0di5wbGF0Zm9ybTI0LnR2L3YyL3VzZXJzL3NlbGYvY2hhbm5lbF9saXN0P2FjY2Vzc190b2tlbj0')
-			for _, v in pairs(channels) do
-				for _, y in ipairs(meta) do
-					if v.id == y.id and y.is_purchased and y.is_available then
-						f[#f + 1] = {}
-						f[#f].id = y.id
-						f[#f].archive = y.available_archived_days
-						f[#f].name = v.name
-						f[#f].slug = v.slug
-						f[#f].logo = v.cover.full
-					end
-				end
-			end
-		else
-			for _, v in pairs(channels) do
-				if v.is_free then
-					f[#f + 1] = {}
-					f[#f].id = v.id
-					f[#f].archive = 0
-					f[#f].name = v.name
-					f[#f].slug = v.slug
-					f[#f].logo = v.cover.full
-				end
+		for _, v in pairs(channels) do
+			if v.is_free then
+				f[#f + 1] = {}
+				f[#f].id = v.id
+				f[#f].archive = 0
+				f[#f].name = v.name
+				f[#f].slug = v.slug
+				f[#f].logo = v.cover.full
 			end
 		end
-		
 		local t = {}
 			for i = 1, #f do
 				local slug = f[i].slug
