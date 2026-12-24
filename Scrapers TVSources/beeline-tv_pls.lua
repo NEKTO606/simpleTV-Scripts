@@ -54,7 +54,7 @@ local filter = {
 		else
 			offset = 30 * x
 		end
-		local rc, answer = m_simpleTV.Http.Request(session, {url = string.format(decode64('aHR0cHM6Ly9hcGkuYmVlcG9wY29ybi5ydS92NS9jaGFubmVscy5qc29uP2NsaWVudF9pZD0zZTI4Njg1Yy1mY2UwLTQ5OTQtOWQzYS0xZGFkMjc3NmUxNmEmY2xpZW50X3ZlcnNpb249NC4xLjIuMTM4NSZsb2NhbGU9cnUtUlUmdGltZXpvbmU9MTA4MDAmcGFnZVtsaW1pdF09MzAmcGFnZVtvZmZzZXRdPSVzJmNhcmRfY29uZmlnX2NvbnRleHRbc2NyZWVuXT1kZWZhdWx0JnNvcnQ9cmVsZXZhbmNl'), offset)})
+		local rc, answer = m_simpleTV.Http.Request(session, {url = string.format(decode64('aHR0cHM6Ly9hcGkuYmVlcG9wY29ybi5ydS92NS9jaGFubmVscy5qc29uP2NsaWVudF9pZD0zZTI4Njg1Yy1mY2UwLTQ5OTQtOWQzYS0xZGFkMjc3NmUxNmEmY2xpZW50X3ZlcnNpb249NC4xLjIuMTM4NSZsb2NhbGU9cnUtUlUmdGltZXpvbmU9MTA4MDAmcGFnZVtsaW1pdF09MzAmcGFnZVtvZmZzZXRdPSVzJmNhcmRfY29uZmlnX2NvbnRleHRbc2NyZWVuXT1kZWZhdWx0'), offset)})
 			if rc ~= 200 or not answer then return end
 		answer = answer:gsub('\\', '\\\\')
 		answer = answer:gsub('\\"', '\\\\"')
